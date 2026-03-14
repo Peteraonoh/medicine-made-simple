@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Medicine Made Simple explains medicine, emergency care, symptoms, and clinical concepts in clear, practical language." />
+  <title>Medicine Made Simple</title>
+  <style>
+    :root {
+      --bg:#f5faff;
+      --surface:#ffffff;
+      --surface-2:#f0f7ff;
+      --text:#10202b;
+      --muted:#5c6d79;
+      --primary:#1665d8;
+      --primary-2:#17a7c7;
+      --accent:#13b67f;
+      --border:#d9e5ef;
+      --shadow:0 20px 50px rgba(15,44,76,.10);
+      --radius:24px;
+      --radius-sm:16px;
+      --max:1160px;
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(23,167,199,.14), transparent 25%),
+        linear-gradient(180deg, #eef7ff 0%, #f8fbff 45%, #ffffff 100%);
+      line-height:1.6;
+    }
+
+    a { color:inherit; }
+    img { max-width:100%; display:block; }
+
+    .container {
+      width:min(var(--max), calc(100% - 32px));
+      margin:0 auto;
+    }
+
+    header {
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(255,255,255,.88);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(217,229,239,.8);
+    }
+
+    .nav {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      min-height:76px;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+
+    .brand img {
+      width:46px;
+      height:46px;
+      border-radius:12px;
+      object-fit:cover;
+      box-shadow:0 8px 20px rgba(22,101,216,.18);
+    }
+
+    .brand span {
+      color:var(--primary);
+      font-size:1.08rem;
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a {
+      text-decoration:none;
+      color:var(--text);
+      font-weight:600;
+      font-size:.96rem;
+    }
+
+    .nav-links .pill {
+      padding:11px 14px;
+      background:var(--primary);
+      color:#fff;
+      border-radius:999px;
+      box-shadow:0 10px 22px rgba(22,101,216,.22);
+    }
+
+    .hero {
+      padding:54px 0 28px;
+    }
+
+    .hero-grid {
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:24px;
+      align-items:stretch;
+    }
+
+    .hero-panel {
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--border);
+      border-radius:32px;
+      min-height:560px;
+      box-shadow:var(--shadow);
+      background:
+        linear-gradient(115deg, rgba(12,44,99,.84) 0%, rgba(18,101,184,.74) 40%, rgba(23,167,199,.72) 100%),
+        url('assets/hero-bg.png') center/cover no-repeat;
+      color:#fff;
+    }
+
+    .hero-overlay {
+      padding:54px;
+      max-width:760px;
+    }
+
+    .eyebrow {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.22);
+      font-weight:700;
+      font-size:.9rem;
+      margin-bottom:18px;
+    }
+
+    h1 {
+      font-size:3.2rem;
+      line-height:1.04;
+      margin:0 0 16px;
+      letter-spacing:-0.03em;
+    }
+
+    .hero p {
+      font-size:1.08rem;
+      color:rgba(255,255,255,.92);
+      max-width:660px;
+      margin:0 0 22px;
+    }
+
+    .cta-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:12px;
+    }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:48px;
+      padding:0 18px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:800;
+      border:1px solid transparent;
+      transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .btn:hover {
+      transform:translateY(-1px);
+    }
+
+    .btn-primary {
+      background:#fff;
+      color:#0f3f89;
+      box-shadow:0 12px 28px rgba(255,255,255,.18);
+    }
+
+    .btn-secondary {
+      background:rgba(255,255,255,.10);
+      color:#fff;
+      border-color:rgba(255,255,255,.20);
+    }
+
+    .hero-card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:32px;
+      padding:28px;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .hero-logo {
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .hero-logo img {
+      width:78px;
+      height:78px;
+      border-radius:20px;
+      object-fit:cover;
+    }
+
+    .hero-logo h2 {
+      margin:0;
+      font-size:1.5rem;
+      color:var(--primary);
+    }
+
+    .hero-logo p {
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:.98rem;
+    }
+
+    .stats {
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    .stat {
+      background:var(--surface-2);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:16px;
+    }
+
+    .stat strong {
+      display:block;
+      color:var(--primary);
+      font-size:1.04rem;
+      margin-bottom:4px;
+    }
+
+    .strip {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+
+    .mini {
+      background:linear-gradient(180deg,#f8fcff 0%, #f2f9ff 100%);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:16px;
+    }
+
+    section {
+      padding:26px 0;
+    }
+
+    .section-head {
+      margin-bottom:18px;
+    }
+
+    .section-head h2 {
+      margin:0 0 8px;
+      font-size:2rem;
+      letter-spacing:-0.02em;
+    }
+
+    .section-head p {
+      margin:0;
+      color:var(--muted);
+      max-width:760px;
+    }
+
+    .cards-3 {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:0 12px 30px rgba(15,44,76,.05);
+    }
+
+    .card h3 {
+      margin:0 0 10px;
+      font-size:1.18rem;
+      color:var(--primary);
+    }
+
+    .card p, .card li {
+      color:var(--muted);
+    }
+
+    .about-grid {
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:18px;
+    }
+
+    .highlight {
+      background:linear-gradient(135deg, rgba(22,101,216,.08), rgba(19,182,127,.08));
+      border-left:4px solid var(--accent);
+    }
+
+    ul {
+      margin:0;
+      padding-left:18px;
+    }
+
+    .contact-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .contact-list p {
+      margin:10px 0;
+      word-break:break-word;
+    }
+
+    .contact-list a {
+      color:var(--primary);
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    .social-box {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+      background:linear-gradient(135deg, #1665d8 0%, #17a7c7 100%);
+      color:#fff;
+    }
+
+    .social-box p {
+      color:rgba(255,255,255,.94);
+    }
+
+    .social-box .btn {
+      background:#fff;
+      color:#0e4da8;
+    }
+
+    footer {
+      padding:26px 0 46px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .footer-box {
+      border-top:1px solid var(--border);
+      padding-top:20px;
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .about-grid, .contact-grid {
+        grid-template-columns:1fr;
+      }
+      .cards-3 {
+        grid-template-columns:1fr;
+      }
+      h1 {
+        font-size:2.45rem;
+      }
+      .hero-panel {
+        min-height:unset;
+      }
+      .hero-overlay {
+        padding:34px 28px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        padding:10px 0 14px;
+        align-items:flex-start;
+        flex-direction:column;
+      }
+      .nav-links {
+        gap:12px;
+      }
+      .stats, .strip {
+        grid-template-columns:1fr;
+      }
+      h1 {
+        font-size:2.05rem;
+      }
+      .section-head h2 {
+        font-size:1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="assets/logo.png" alt="Medicine Made Simple logo" />
+        <span>Medicine Made Simple</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#topics">Topics</a>
+        <a href="#contact">Contact</a>
+        <a class="pill" href="https://www.facebook.com/share/1EKRyN7Hnj/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook Page</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-panel">
+          <div class="hero-overlay">
+            <div class="eyebrow">Medical education made easy</div>
+            <h1>Learn medicine in a simple, clear, and practical way.</h1>
+            <p>
+              <strong>Medicine Made Simple</strong> is a growing medical education brand created by
+              <strong>Peter Nwabuokei</strong>. It breaks down medicine, symptoms, emergency care,
+              and clinical concepts into content that students, nurses, and the public can actually understand.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://www.facebook.com/share/1EKRyN7Hnj/?mibextid=wwXIfr" target="_blank" rel="noopener">Follow on Facebook</a>
+              <a class="btn btn-secondary" href="#contact">Contact the Page</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-logo">
+            <img src="assets/logo.png" alt="Medicine Made Simple logo" />
+            <div>
+              <h2>Medicine Made Simple</h2>
+              <p>Practical medical knowledge for everyday learning.</p>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>Medicine</strong>
+              Easy explanations of common and important medical topics.
+            </div>
+            <div class="stat">
+              <strong>Emergency Care</strong>
+              Warning signs, urgent symptoms, and first-response thinking.
+            </div>
+            <div class="stat">
+              <strong>Clinical Revision</strong>
+              Helpful refreshers for students, nurses, and health workers.
+            </div>
+            <div class="stat">
+              <strong>Public Health</strong>
+              Simple health education people can use in real life.
+            </div>
+          </div>
+
+          <div class="strip">
+            <div class="mini"><strong>Based in</strong><br>Brisbane, Australia</div>
+            <div class="mini"><strong>Built for</strong><br>Students, nurses, and the public</div>
+            <div class="mini"><strong>Focus</strong><br>Trustworthy, simple medical teaching</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>About the brand</h2>
+          <p>
+            The purpose of Medicine Made Simple is to turn difficult medical information into content
+            that feels approachable, memorable, and useful. It is designed for people who want medicine
+            explained without unnecessary complexity.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card">
+            <h3>About Peter</h3>
+            <p>
+              Peter Nwabuokei is building Medicine Made Simple as a strong online platform for medical
+              education. The brand centers on clarity, practical learning, and real-world understanding.
+            </p>
+            <p>
+              The page shares lessons on symptoms, clinical reasoning, health awareness, and emergency medicine
+              in a style that is easy to follow and helpful for everyday use.
+            </p>
+          </article>
+
+          <article class="card highlight">
+            <h3>Why people will follow this page</h3>
+            <ul>
+              <li>Complex topics are simplified into plain language.</li>
+              <li>Medical students can revise faster and remember more.</li>
+              <li>Nurses can refresh key practical concepts quickly.</li>
+              <li>The public can learn which warning signs need urgent action.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="topics">
+      <div class="container">
+        <div class="section-head">
+          <h2>Topics you can feature</h2>
+          <p>
+            This website is built to support your Facebook page and future content such as reels, carousel posts,
+            teaching graphics, articles, and short videos.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <h3>Emergency signs</h3>
+            <p>
+              Teach people how to recognize stroke, heart attack, severe asthma, dehydration, sepsis,
+              shock, and other urgent conditions early.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Clinical medicine</h3>
+            <p>
+              Explain symptoms, differential diagnosis, investigations, and core disease concepts in
+              a simple step-by-step format.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Student support</h3>
+            <p>
+              Share memory aids, quick revision points, clinical pearls, bedside explanations, and
+              practical tips for healthcare learners.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact and connect</h2>
+          <p>
+            This section makes it easy for people to follow your page, contact you, and connect with your growing brand.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="card contact-list">
+            <h3>Business details</h3>
+            <p><strong>Brand:</strong> Medicine Made Simple</p>
+            <p><strong>Founder:</strong> Peter Nwabuokei</p>
+            <p><strong>Location:</strong> Brisbane, Queensland, Australia</p>
+            <p><strong>Focus:</strong> Medical education, emergency awareness, and clinical learning</p>
+          </article>
+
+          <article class="card contact-list">
+            <h3>Direct contact</h3>
+            <p><strong>Email:</strong> <a href="mailto:Petersonnwabuokei@gmail.com">Petersonnwabuokei@gmail.com</a></p>
+            <p><strong>Phone:</strong> <a href="tel:0481239353">0481239353</a></p>
+            <p><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1EKRyN7Hnj/?mibextid=wwXIfr" target="_blank" rel="noopener">Open the page</a></p>
+            <p><strong>Availability:</strong> Open for page growth, collaborations, and educational outreach.</p>
+          </article>
+        </div>
+
+        <div class="card social-box" style="margin-top:18px;">
+          <div>
+            <h3 style="color:#fff; margin:0 0 6px;">Ready to grow your page?</h3>
+            <p style="margin:0;">Follow Medicine Made Simple on Facebook for practical health tips, clinical lessons, and easy medical explanations.</p>
+          </div>
+          <a class="btn" href="https://www.facebook.com/share/1EKRyN7Hnj/?mibextid=wwXIfr" target="_blank" rel="noopener">Visit Facebook Page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <div>© 2026 Medicine Made Simple. Built for clear and practical medical learning.</div>
+      <div>Educational content only. This site does not replace medical advice or treatment.</div>
+    </div>
+  </footer>
+</body>
+</html>
